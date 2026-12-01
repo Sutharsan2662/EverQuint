@@ -22,7 +22,9 @@ COPY tests/ ./tests/
 USER 10001:10001
 ENV PUBLIC_DEMO=false ENABLE_BENCHMARK=true QUOTA_DB_PATH=/tmp/aptitudeiq-test.sqlite3 DEMO_SOLVES_PER_MINUTE=100
 RUN python -m unittest discover -s tests -p 'test_*.py' -v && python agent_app_1.py --self-test
-RUN bandit -r backend -ll -ii && pip-audit --strict
+RUN bandit -r backend -ll -ii
+
+RUN pip-audit --strict --cache-dir /tmp/pip-audit-cache --progress-spinner off
 
 FROM base AS runtime
 ENV PUBLIC_DEMO=true ENABLE_BENCHMARK=false PORT=8000 QUOTA_DB_PATH=/app/.runtime/limits.sqlite3
