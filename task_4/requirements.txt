@@ -1,0 +1,8 @@
+streamlit>=1.40,<2
+requests>=2.32,<3
+python-dotenv>=1,<2
+pydantic>=2,<3
+pandas>=2.2,<4
+
+langgraph>=1,<2
+sympy>=1.14,<2

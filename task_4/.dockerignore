@@ -1,0 +1,55 @@
+# Git metadata
+.git/
+.github/
+.gitignore
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+.streamlit/secrets.toml
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local data
+.runtime/
+**/*.sqlite
+**/*.sqlite3
+**/*.sqlite3-*
+**/*.db
+**/*.log
+
+# Editor settings
+.vscode/
+.idea/
+
+# Large files
+*.zip
+*.tar
+*.tar.gz
+*.gguf
+*.safetensors
+*.onnx
+
+# Build output
+build/
+dist/
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

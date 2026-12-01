@@ -1,0 +1,122 @@
+[
+  {
+    "id": "extended_01",
+    "category": "percentage",
+    "question": "A salary of ₹32,000 is increased by 15% and then decreased by 10%. What is the final salary?",
+    "expected_answer": "₹33120"
+  },
+  {
+    "id": "extended_02",
+    "category": "profit_loss",
+    "question": "A shopkeeper marks an item 40% above its cost price and offers a 15% discount. Find the profit percentage.",
+    "expected_answer": "19%"
+  },
+  {
+    "id": "extended_03",
+    "category": "time_work",
+    "question": "A can complete a task in 12 days, B in 18 days and C in 36 days. How long will they take working together?",
+    "expected_answer": "6 days"
+  },
+  {
+    "id": "extended_04",
+    "category": "speed",
+    "question": "A train 180 metres long crosses a 270-metre platform in 30 seconds. Find its speed in km/h.",
+    "expected_answer": "54 km/h"
+  },
+  {
+    "id": "extended_05",
+    "category": "ratio",
+    "question": "Divide 180 in the ratio 2:3. What is the larger share?",
+    "expected_answer": "108"
+  },
+  {
+    "id": "extended_06",
+    "category": "probability",
+    "question": "A bag contains 5 red and 3 blue balls. Two balls are drawn without replacement. What is the probability that both are red? Give an exact fraction.",
+    "expected_answer": "5/14"
+  },
+  {
+    "id": "extended_07",
+    "category": "series",
+    "question": "Assuming the pattern n(n+1) continues, find the next number: 2, 6, 12, 20, 30.",
+    "expected_answer": "42"
+  },
+  {
+    "id": "extended_08",
+    "category": "compound_interest",
+    "question": "Calculate the compound interest on ₹10,000 at 10% per annum for 2 years, compounded annually.",
+    "expected_answer": "₹2100"
+  },
+  {
+    "id": "extended_09",
+    "category": "ages",
+    "question": "A father is three times as old as his son. After 10 years, he will be twice as old as his son. How old is the son now?",
+    "expected_answer": "10 years"
+  },
+  {
+    "id": "extended_10",
+    "category": "mixture",
+    "question": "A container holds 40 litres of milk. Ten litres are removed and replaced with water. After mixing uniformly, the operation is repeated once more. How much milk remains?",
+    "expected_answer": "22.5 litres"
+  },
+  {
+    "id": "extended_11",
+    "category": "combinations",
+    "question": "How many ways can a committee of 3 be selected from 8 distinct people? Give the integer only.",
+    "expected_answer": "56"
+  },
+  {
+    "id": "extended_12",
+    "category": "permutations",
+    "question": "How many distinct arrangements can be made using all letters of BANANA? Give the integer only.",
+    "expected_answer": "60"
+  },
+  {
+    "id": "extended_13",
+    "category": "algebra",
+    "question": "Solve 3x + 7 = 46. Give the numerical value of x.",
+    "expected_answer": "13"
+  },
+  {
+    "id": "extended_14",
+    "category": "algebra",
+    "question": "If x+y=40 and x-y=20, what is x? Give the numerical value only.",
+    "expected_answer": "30"
+  },
+  {
+    "id": "extended_15",
+    "category": "geometry",
+    "question": "A right triangle has legs of length 9 cm and 12 cm. What is the hypotenuse length in centimetres?",
+    "expected_answer": "15 cm"
+  },
+  {
+    "id": "extended_16",
+    "category": "averages",
+    "question": "The mean of six numbers is 18. Their total increases by 24. Find the new mean.",
+    "expected_answer": "22"
+  },
+  {
+    "id": "extended_17",
+    "category": "sets",
+    "question": "In a class of 60 students, 35 study mathematics, 28 study physics and 10 study neither. How many study both subjects?",
+    "expected_answer": "13 students"
+  },
+  {
+    "id": "extended_18",
+    "category": "simple_interest",
+    "question": "Find the simple interest on ₹5,000 at 8% per annum for 3 years.",
+    "expected_answer": "₹1200"
+  },
+  {
+    "id": "extended_19",
+    "category": "pipes",
+    "question": "Pipe A fills a tank in 6 hours and B in 3 hours. How long will both take together?",
+    "expected_answer": "2 hours"
+  },
+  {
+    "id": "extended_20",
+    "category": "logic",
+    "question": "All tulips are flowers. All flowers are plants. Are all tulips plants? Answer yes or no.",
+    "expected_answer": "Yes"
+  }
+]
