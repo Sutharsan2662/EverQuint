@@ -1,0 +1,46 @@
+name: AptitudeIQ CI
+on:
+  push:
+    paths:
+      - 'task_4/**'
+      - '.github/workflows/aptitudeiq-ci.yml'
+  pull_request:
+    paths:
+      - 'task_4/**'
+      - '.github/workflows/aptitudeiq-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: aptitudeiq-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Offline tests and security checks
+        run: docker build --target test -t aptitudeiq:test task_4
+      - name: Build non-root production image
+        run: docker build --target runtime -t aptitudeiq:ci task_4
+      - name: Smoke test container without API credentials
+        run: |
+          set -eu
+          docker run -d --name aptitudeiq-ci -p 127.0.0.1:18000:8000 aptitudeiq:ci
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:18000/health; then break; fi
+            sleep 2
+          done
+          curl --fail --silent http://127.0.0.1:18000/health
+          curl --fail --silent http://127.0.0.1:18000/ > /dev/null
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' -d '{}' http://127.0.0.1:18000/api/benchmark)" = 403
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18000/docs)" = 404
+          test "$(docker exec aptitudeiq-ci id -u)" = 10001
+      - name: Container logs and cleanup
+        if: always()
+        run: |
+          docker logs aptitudeiq-ci || true
+          docker rm -f aptitudeiq-ci || true

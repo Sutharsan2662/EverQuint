@@ -1,0 +1,77 @@
+# ==============================
+# Python virtual environments
+# ==============================
+.venv/
+venv/
+env/
+
+# ==============================
+# Environment variables and secrets
+# ==============================
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# ==============================
+# Python cache
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ==============================
+# Build artifacts
+# ==============================
+build/
+dist/
+*.egg-info/
+*.whl
+
+# ==============================
+# Runtime data and quota database
+# ==============================
+.runtime/
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.log
+
+# ==============================
+# Local IDE configuration
+# ==============================
+.vscode/
+.idea/
+
+# ==============================
+# Operating system files
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Docker image exports
+# ==============================
+*.tar
+*.tar.gz
+
+# ==============================
+# Downloaded AI model weights
+# ==============================
+*.gguf
+*.safetensors
+*.onnx
+
+# ==============================
+# Frontend dependencies
+# ==============================
+node_modules/
