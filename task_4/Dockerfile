@@ -4,7 +4,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
 WORKDIR /app
 COPY requirements-web.txt ./
 RUN python -m pip install --no-cache-dir -r requirements-web.txt
-RUN groupadd --gid 10001 aptitude && useradd --uid 10001 --gid aptitude --no-create-home aptitude && mkdir -p /app/.runtime && chown aptitude:aptitude /app/.runtime
+RUN groupadd --gid 10001 aptitude \
+    && useradd --uid 10001 --gid aptitude --create-home aptitude \
+    && mkdir -p /app/.runtime \
+    && chown aptitude:aptitude /app/.runtime
 COPY backend/ ./backend/
 COPY web/ ./web/
 COPY test_cases.json benchmark_extended.json ./
