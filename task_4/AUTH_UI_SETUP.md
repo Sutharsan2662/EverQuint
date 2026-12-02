@@ -1,11 +1,11 @@
-# AptitudeIQ v1.1.0 — Authentication UI update
+# AptitudeIQ v1.1.0 — Authentication UI
 
-Apply after the v1.1.0 authentication backend update. This archive replaces only the four browser assets and adds this guide. It does not overwrite `.env`, database settings, administrator credentials, backend code, or Docker/CI files.
+The authentication frontend is included in the repository and production Docker image. It uses the existing authentication APIs and does not require separate frontend deployment.
 
 ## Run locally (Windows CMD)
 
-1. Stop Uvicorn with Ctrl+C and back up the existing `web` directory if you edited it.
-2. Extract the archive into the EverQuint repository root so `task_4/web` is updated.
+1. Stop Uvicorn with Ctrl+C if running.
+2. Use the v1.1.0 source and follow [AUTH_SETUP.md](AUTH_SETUP.md) for PostgreSQL and admin configuration.
 3. Keep `AUTH_ENABLED=true`, `AUTH_SECURE_COOKIE=false`, `PUBLIC_DEMO=false`, `ENABLE_BENCHMARK=false`, your existing `DB_*` variables, `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, and Groq configuration in `.env`.
 4. From `task_4`, run `python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000`.
 5. Open `http://127.0.0.1:8000/` and hard-refresh (Ctrl+F5). A valid existing session from Swagger may take you directly into the workspace; sign out to view the login screen.
@@ -22,8 +22,8 @@ Apply after the v1.1.0 authentication backend update. This archive replaces only
 
 ## Verification status
 
-JavaScript syntax checks passed for both scripts. The existing ten authentication backend tests passed against isolated SQLite. Automated Chromium navigation was blocked in the build environment; local browser and PostgreSQL integration testing remain required. No external Groq request was made as part of these checks.
+JavaScript syntax checks passed. The authentication feature merge passed 43 offline unit tests including ten authentication tests against isolated SQLite, plus container smoke tests. Local browser integration was reported working; verify production browser interactions separately.
 
 ## Deployment boundary
 
-Keep these changes on the authentication feature branch. The current Render service cannot connect to a PostgreSQL database on the laptop's localhost. Do not merge or deploy v1.1.0 with authentication enabled until a securely reachable production database and HTTPS cookie configuration are available. Do not expose the local database directly to the Internet. Never commit `.env` or password hashes. The existing admin APIs are read-only: the UI does not implement disabling accounts or password reset.
+The Render deployment uses a separate hosted PostgreSQL database and HTTPS session cookies. See [AUTH_SETUP.md](AUTH_SETUP.md). Never expose the local database directly to the Internet or commit `.env` or password hashes. The existing admin APIs are read-only: the UI does not implement disabling accounts or password reset.

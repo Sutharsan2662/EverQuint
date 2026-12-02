@@ -18,7 +18,7 @@ from .evaluation import load_benchmark, run_benchmark
 from .security import create_ledger, LimitExceeded, RequestGuard
 
 public = os.getenv("PUBLIC_DEMO", "false").lower() == "true"
-app = FastAPI(title="AptitudeIQ", version="1.1.0-dev", docs_url=None if public else "/docs", redoc_url=None if public else "/redoc", openapi_url=None if public else "/openapi.json")
+app = FastAPI(title="AptitudeIQ", version="1.1.0", docs_url=None if public else "/docs", redoc_url=None if public else "/redoc", openapi_url=None if public else "/openapi.json")
 app.add_middleware(RequestGuard)
 ledger = create_ledger()
 web = BASE_DIR / "web"

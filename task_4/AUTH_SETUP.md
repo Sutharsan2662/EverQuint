@@ -1,10 +1,10 @@
-# AptitudeIQ authentication backend — v1.1.0 development
+# AptitudeIQ authentication setup — v1.1.0
 
-This is a **local-development update** based on the v1.0.0 FastAPI application. It is not a production release. Existing solver, visualizations, Groq quota protection, Dockerfile and CI/CD are retained. Authentication is opt-in; without `AUTH_ENABLED=true`, v1.0.0 API behavior remains available. With authentication enabled, `/api/config` and `/api/solve` require a valid session, while the benchmark is admin-only (and still forbidden in public mode).
+Authentication supports local PostgreSQL development and a separate hosted PostgreSQL production database (Neon for the current Render deployment). Existing solver, visualizations, Groq quota protection, Dockerfile and CI/CD are retained. Authentication is opt-in; without `AUTH_ENABLED=true`, v1.0.0 API behavior remains available. With authentication enabled, `/api/config` and `/api/solve` require a valid session, while the benchmark is admin-only (and still forbidden in public mode).
 
-## Files
+## Prerequisites
 
-Copy the included `task_4` folder's contents into the existing `task_4` directory. The archive includes `backend/main.py`, new `backend/auth.py`, `requirements-web.txt`, `.env.example`, `setup_admin.py`, `tests/test_auth.py`, and this guide. It does **not** contain your real `.env`, virtual environment, or database. Do not overwrite your real `.env`.
+Install the dependencies and provision a PostgreSQL database and database role with permission to create the application's tables. Preserve your real `.env` and never commit it.
 
 ## Setup (Windows CMD)
 
@@ -60,7 +60,19 @@ Open http://127.0.0.1:8000/docs. Expand an endpoint, click **Try it out**, enter
 10. `GET /api/admin/users`, `GET /api/admin/logins`, `GET /api/admin/activity` — inspect accounts and recorded activity. Optionally pass `user_id` to the latter two. All results are paginated.
 11. Logout again.
 
-The frontend is unchanged in this backend phase. The existing solver page can be used after signing in through Swagger on the same origin, but it has no integrated login/logout screen or admin dashboard yet. Current `web/app.js` uses same-origin requests, so the cookie accompanies them automatically. The old in-browser History screen is still session-local.
+The integrated frontend supports login, registration, logout, saved activity and the administrator dashboard. Swagger is only available outside public-demo mode.
+
+## Production on Render with Neon PostgreSQL
+
+Use a separate database from local development. In the Neon console obtain a direct connection string, then set its components separately in Render. Use only the database name (e.g. `neondb`), not its query string, and only the hostname in `DB_HOST`. Use the actual decoded password, without quotes.
+
+Set `PUBLIC_DEMO=true`, `ENABLE_BENCHMARK=false`, `AUTH_SECURE_COOKIE=true`, `PGSSLMODE=require`, `PGCHANNELBINDING=require`, and the `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` fields. Keep existing Groq and quota settings. Configure a distinct production admin identity and hash privately. Generate the hash locally using:
+
+```cmd
+python -c "from backend.auth import PH; from getpass import getpass; print(PH.hash(getpass('Production admin password: ')))"
+```
+
+Use a unique 12–128 character password. Paste the full generated hash into `ADMIN_PASSWORD_HASH` without surrounding quotes. Set `ADMIN_USERNAME` to the intended administrator account name. Set `ACTIVITY_RETENTION_DAYS=60` if desired (default 30). Only after configuring these values, set `AUTH_ENABLED=true` and Save and deploy. The backend creates tables and provisions the fixed administrator automatically. Verify Render health/startup, registration, login, solver, history and administrator access over HTTPS. If startup fails, inspect logs; disabling authentication and redeploying restores the unauthenticated solver, not authenticated access.
 
 ## Regression tests
 
@@ -83,10 +95,10 @@ This does not edit `.env`. The new auth tests instantiate their own isolated sto
 
 ## Limitations and privacy
 
-- Login/registration throttling is process-local and resets on restart. It is appropriate for this single-process local experiment, not a distributed production security guarantee.
+- Login/registration throttling is process-local and resets on restart. It is a single-process portfolio-demo control, not a distributed production security guarantee.
 - Questions and final answers (not passwords or raw session tokens) are stored and visible to the administrator. The registration notice explains this; no email is required. Retention defaults to 30 days and expired activity is pruned on subsequent database activity, not by a scheduled background job. Accounts are not automatically deleted.
 - User history includes accepted solve attempts and outcomes; requests rejected before solver admission are not recorded. Known-account successful and failed login attempts are logged. Login history does not imply live presence. Counts reflect retained records.
 - The current API quota ledger remains SQLite; the original global provider budget and visitor limit are retained, with a separate per-account admission limit added. Public multi-instance deployment would need additional quota and authentication hardening.
-- This is not a production-ready login system. A real public deployment needs HTTPS, durable reachable PostgreSQL, production rate limiting, a data deletion/account recovery process, and end-to-end security testing.
-- Render cannot access your laptop's `localhost` PostgreSQL. Keep this on the feature branch and do not merge it into the auto-deploying main branch until the database hosting decision and production tests are resolved. Do not expose local PostgreSQL directly to the public internet.
-- Never commit the real `.env`, password hashes, database credentials, or local test data. No actual PostgreSQL server was accessible in the authoring environment; the included tests use SQLite. Verify the real DB integration locally before proceeding.
+- The hosted portfolio demo uses HTTPS and durable hosted PostgreSQL, but is not a hardened general-purpose authentication service. A larger deployment needs distributed rate limiting, a data deletion/account recovery process and additional end-to-end security testing.
+- Render cannot access your laptop's `localhost` PostgreSQL. Use a reachable hosted database such as the configured Neon database; do not expose local PostgreSQL directly to the public internet.
+- Never commit the real `.env`, password hashes, database credentials, or local test data. The included offline tests use SQLite; verify actual PostgreSQL and hosted browser interactions separately.
