@@ -100,7 +100,29 @@ jobs:
           docker push $IMAGE_NAME:sha-${{ github.sha }}
           docker push $IMAGE_NAME:latest
 
-      # 7. Cleanup
+      # 7. Trigger Render continuous deployment
+      - name: Deploy to Render
+        if: success() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          set -eu
+
+          if [ -z "$RENDER_DEPLOY_HOOK" ]; then
+            echo "Render deploy hook secret is missing."
+            exit 1
+          fi
+
+          curl --fail --silent --show-error \
+            --max-time 60 \
+            --get \
+            --data-urlencode "imgURL=${IMAGE_NAME}:sha-${GITHUB_SHA}" \
+            "$RENDER_DEPLOY_HOOK"
+
+          echo ""
+          echo "Render deployment requested successfully."
+
+      # 8. Cleanup
       - name: Container logs and cleanup
         if: always()
         run: |
